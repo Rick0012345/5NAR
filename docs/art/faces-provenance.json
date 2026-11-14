@@ -1,0 +1,38 @@
+{
+  "route": "host_image",
+  "tool": "image_gen",
+  "prompt": "Edit ONLY TWO tiny facial details in this exact supplied pixel-art portrait for animation. Keep the image canvas, subject framing, dimensions, head position, scale, face shape, hair, skin palette, shading, clothing, accessories, hands, body pose and transparent background EXACTLY IDENTICAL. Do not redraw or restyle the image. Change BOTH eyes to gently CLOSED for a natural blink: upper eyelids shut and fine dark curved lashes at the same eye locations, eyebrows remain untouched. Change the mouth to slightly OPEN in a natural speaking vowel, with a small dark oral cavity and subtle upper tooth highlight, preserving original lip location and surrounding skin. No smile, no exaggerated expression, no head movement, no zoom or crop. The new eyelids and lips must register precisely with original face because they will be overlaid on the unchanged original. This is one edited still, NOT a sheet, not a grid. Preserve genuine alpha transparency. Return the same portrait aspect ratio (1122 by 1402 input).",
+  "inputs": [
+    {
+      "source": "assets/pixel-v2/marina.png",
+      "edited": "assets/faces-v1/marina.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "source": "assets/pixel-v2/roberto.png",
+      "edited": "assets/faces-v1/roberto.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "source": "assets/pixel-v2/lucia.png",
+      "edited": "assets/faces-v1/lucia.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "source": "assets/pixel-v2/andre.png",
+      "edited": "assets/faces-v1/andre.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "source": "assets/pixel-v2/helena.png",
+      "edited": "assets/faces-v1/helena.png",
+      "width": 1122,
+      "height": 1402
+    }
+  ],
+  "runtime": "CSS masks select only eyes and mouth. Original PNGs stay untouched. Blinks use timed states; mouth uses real audio envelope, not phoneme alignment."
+}

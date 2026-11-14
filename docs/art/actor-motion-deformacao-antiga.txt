@@ -1,0 +1,117 @@
+// Small, local deformations of the approved still. The lower body stays anchored.
+// Eyes and mouth use the same texture coordinates as the face, so they cannot drift.
+let active = null;
+const vertex = `attribute vec2 position; varying vec2 uv;
+void main(){uv=position*.5+.5;gl_Position=vec4(position.x,-position.y,0.,1.);}`;
+const fragment = `precision highp float;
+varying vec2 uv;
+uniform sampler2D base, face;
+uniform vec2 eye, mouth;
+uniform float blink, talking, lean, breath;
+float area(vec2 p,vec2 center,vec2 radius){return 1.-smoothstep(.80,1.,length((p-center)/radius));}
+void main(){
+  vec2 p=uv;
+  // All deformation fades out before the hands/lap. No whole-body translation.
+  float head=1.-smoothstep(.28,.43,p.y);
+  float chest=smoothstep(.31,.46,p.y)*(1.-smoothstep(.59,.73,p.y));
+  p.x-=lean*head*(.39-p.y);
+  p.x=.5+(p.x-.5)/(1.+breath*chest);
+  vec4 original=texture2D(base,p);
+  vec4 edited=texture2D(face,p);
+  float eyes=area(p,eye,vec2(.105,.025))*blink;
+  float lips=area(p,mouth,vec2(.06,.025))*talking;
+  gl_FragColor=mix(original,edited,max(eyes,lips));
+}`;
+
+const identities = {
+  marina: {eye:[.49,.173],mouth:[.498,.25],phase:0},
+  roberto:{eye:[.494,.146],mouth:[.496,.225],phase:1.7},
+  lucia:{eye:[.49,.18],mouth:[.488,.262],phase:3.2},
+  andre:{eye:[.494,.153],mouth:[.49,.225],phase:4.6},
+  helena:{eye:[.497,.153],mouth:[.49,.233],phase:6.1},
+};
+
+function shader(gl,type,source) {
+  const value=gl.createShader(type);
+  gl.shaderSource(value,source);gl.compileShader(value);
+  if(!gl.getShaderParameter(value,gl.COMPILE_STATUS)){gl.deleteShader(value);throw Error('Shader unavailable');}
+  return value;
+}
+
+function texture(gl,image,unit) {
+  const value=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,value);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+  return value;
+}
+
+export function stopActorMotion() {
+  active?.dispose();active=null;
+}
+
+export function wireActorMotion(actor) {
+  if(active?.actor===actor)return;
+  stopActorMotion();
+  if(!actor)return;
+  const canvas=document.createElement('canvas');canvas.className='actor-motion';canvas.setAttribute('aria-hidden','true');
+  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,powerPreference:'low-power'});
+  if(!gl)return; // Static layers remain fully functional when GPU rendering is unavailable.
+  let frame=null,disposed=false,program,buffer,textures=[],shaders=[],time=0,last=performance.now(),lastDraw=0;
+  const dispose=()=>{
+    if(disposed)return;disposed=true;cancelAnimationFrame(frame);
+    actor.classList.remove('mesh-ready');canvas.remove();
+    textures.forEach(t=>gl.deleteTexture(t));shaders.forEach(s=>gl.deleteShader(s));
+    if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  };
+  active={actor,dispose};
+  canvas.addEventListener('webglcontextlost',()=>{actor.classList.remove('mesh-ready');cancelAnimationFrame(frame);});
+  const base=actor.querySelector('.patient-base'), face=actor.querySelector('.face-mouth');
+  Promise.all([base.decode(),face.decode()]).then(()=>{
+    if(disposed||!actor.isConnected)return;
+    try {
+      shaders=[shader(gl,gl.VERTEX_SHADER,vertex),shader(gl,gl.FRAGMENT_SHADER,fragment)];
+      program=gl.createProgram();shaders.forEach(s=>gl.attachShader(program,s));gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Program unavailable');
+      gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const position=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+      textures=[texture(gl,base,0),texture(gl,face,1)];
+      const uniform=Object.fromEntries(['base','face','eye','mouth','blink','talking','lean','breath'].map(n=>[n,gl.getUniformLocation(program,n)]));
+      gl.uniform1i(uniform.base,0);gl.uniform1i(uniform.face,1);
+      const identity=identities[actor.dataset.portrait];gl.uniform2fv(uniform.eye,identity.eye);gl.uniform2fv(uniform.mouth,identity.mouth);
+      actor.append(canvas);
+      const draw=now=>{
+        if(disposed)return;
+        if(!actor.isConnected){stopActorMotion();return;}
+        const off=document.documentElement.classList.contains('motion-off');
+        const dt=Math.min(.05,(now-last)/1000);last=now;
+        if(!off)time+=dt;
+        if(now-lastDraw>=30 && !document.hidden){
+          lastDraw=now;
+          const size=Math.min(600,Math.round(actor.clientWidth*Math.min(devicePixelRatio||1,1.5)));
+          const height=Math.round(size*1402/1122);
+          if(canvas.width!==size||canvas.height!==height){canvas.width=size;canvas.height=height;gl.viewport(0,0,size,height);}
+          const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const t=time+identity.phase;
+          // Long holds with gentle changes of head orientation, not a metronomic bob.
+          const cycle=(t%17)/17;
+          const ease=x=>x*x*(3-2*x);
+          const head=cycle<.25?0:cycle<.4?ease((cycle-.25)/.15):cycle<.57?1:cycle<.77?1-ease((cycle-.57)/.2):0;
+          const breathe=Math.sin(t*1.08)*.004+Math.sin(t*.53)*.001;
+          gl.uniform1f(uniform.lean,reduced?0:head*.035);
+          gl.uniform1f(uniform.breath,reduced?0:breathe);
+          gl.uniform1f(uniform.blink,off?0:Number(getComputedStyle(actor.querySelector('.face-eyes')).opacity));
+          gl.uniform1f(uniform.talking,off?0:Number(actor.classList.contains('is-speaking')));
+          gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+          actor.classList.add('mesh-ready');
+        }
+        frame=requestAnimationFrame(draw);
+      };
+      frame=requestAnimationFrame(draw);
+    } catch {dispose();}
+  }).catch(dispose);
+}

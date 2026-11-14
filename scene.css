@@ -1,0 +1,67 @@
+/* Pixel-art scene, v2. Gameplay and clinical case contracts remain in app.js/cases.js. */
+:root{background:#182d30;color:#e5e9e4;--muted:#5f6963;--blue:#2b5e60}
+body{background:radial-gradient(ellipse at 30% 12%,#2a4545 0,#182d30 65%)}
+header{background:#14292b;border-color:#3b5351;height:73px}
+.brand{color:#f1e8d7;font-weight:700;font-size:26px;letter-spacing:-.7px}
+.cross{border-radius:3px;background:#527774;color:#f4ecd9;font-size:24px;padding:3px 9px}
+.edition{color:#c3cabe;border-color:#4e625e}.mode{color:#d0decf;background:#29423f;border:1px solid #4c665c;border-radius:4px}
+main{max-width:1512px;padding:27px 32px 30px}.heading{margin-bottom:22px}.heading h1{font-size:29px;color:#f2ebdb;letter-spacing:-.7px}.heading p{color:#b4c5bd}.heading .eyebrow{color:#a9bfb4!important}.round{color:#e6e8dc}.round strong span{color:#a1b6aa}.dots i{background:#405c55;border-radius:0}.dots .filled{background:#c7b587}
+.layout{grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:24px;align-items:start}
+.encounter{background:#203638;border:1px solid #5e7062;border-radius:4px;box-shadow:0 12px 35px #07181840}
+.room.first-person{height:auto;aspect-ratio:3/2;background:#30443e;border:0;isolation:isolate;overflow:hidden}
+.room.first-person::after{display:none}
+.room-art{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:fill;image-rendering:pixelated}
+.patient-art{position:absolute;z-index:1;left:50%;bottom:13%;transform:translateX(-50%);height:83%;width:60%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(5px 5px 0 #18282930)}
+.desk-foreground{position:absolute;z-index:2;inset:0;background:url('assets/pixel-v2/room.png') center/100% 100% no-repeat;clip-path:inset(75.6% 0 0 0);image-rendering:pixelated;pointer-events:none}
+.room-label{top:15px;left:15px;border-radius:2px;background:#162d2dea;border:1px solid #789080;color:#e4e7d6;padding:7px 11px;font-size:11px;box-shadow:2px 2px 0 #10232550}
+.live{background:#b1c6a1;border-radius:0}
+.patient-tag{top:15px;right:15px;left:auto;bottom:auto;min-width:130px;background:#182e2ce8;border:1px solid #87947b;border-radius:2px;color:#f3e9d5;padding:10px 13px}
+.patient-tag strong{font-size:17px;font-weight:600}.patient-tag span{color:#c9d4c4;font-size:11px}
+.perspective-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.3px;white-space:nowrap;color:#eadfc7;background:#302d25c9;padding:5px 10px;border:1px solid #8f7963}
+.conversation{padding:21px 24px 24px;border-top:3px solid #8f8064;background:#203638}
+.conversation h2{font-size:16px;font-weight:600;color:#eee5d2}.conversation .section-heading>span{color:#b3c5b9}.dialogue{height:144px;margin:17px 0;scrollbar-color:#7b9386 #203638}
+.message{background:#e9e4d4;border:1px solid #b6b79f;border-radius:2px 10px 10px 10px;color:#293d3b;max-width:94%;padding:12px 16px}
+.message small{color:#48665b;font-size:11px}.message p{font-size:14px;line-height:1.6}.message.self{background:#cbd9cf;color:#263e39;border-color:#97b6a5}
+.questions{gap:10px}.questions button{background:#2c4746;border:1px solid #6f877b;box-shadow:0 3px 0 #132c2a;border-radius:3px;color:#eee7d8;font-size:12px;min-height:57px;padding:12px 14px}.questions button:hover:not(:disabled){background:#3b5c55;border-color:#c3c6a2}.questions button:disabled{background:#233a38;border-color:#4c645a;color:#b3bfb2;box-shadow:none}.questions b{color:#b4cda8}
+.sheet,.decision{color:#2e423e;background:#ece8d9;border:1px solid #b9b8a0;border-radius:3px;padding:23px;box-shadow:3px 4px 0 #0c22244d}.sheet{border-top:7px solid #839284}.sheet h2,.decision h2{font-size:16px}.sheet .section-heading>span,.decision .muted,.sheet .muted{color:#5d6b60}.sheet h3{color:#38534a}.outline{border-radius:3px;border-color:#9aaa99;background:#f5f1e5;color:#385e51}.outline:hover{background:#e1e7d6}.vitals>div{border-color:#c9cebb}.priority{background:#f5f1e7;border-color:#b9c3ae;border-radius:3px;color:#2d443d}.priority:hover:not(:disabled),.priority.selected{background:#dbe5cf;border-color:#5a7b62}.priority small{color:#5b685d}.priority:disabled:not(.selected){opacity:.65}.decision{margin-top:16px}.hint{color:#5e6e60}
+.mentor{background:#263e3c;border:1px solid #4e665b;border-radius:3px;color:#c5d2bf;margin-top:20px}.mentor>span{color:#ccb987}.feedback{background:#e8e4d4;border-color:#97aa90;border-left-color:#809b73;border-radius:3px;color:#304b40}.feedback .eyebrow{color:#4d6b53!important}.primary{background:#385f53;border-radius:3px;color:#fff7e4}.primary:hover{background:#28483e}footer{max-width:1512px;color:#aabdb0;padding-left:32px;padding-right:32px}.summary h1{color:#f1e7d4}.summary>.eyebrow{color:#b5c7b6!important}.summary>.muted{color:#bbc9bc}.score strong{color:#d4c39a}.score strong span,.score p{color:#adbcaa}.results article{background:#e9e5d6;color:#2f483e;border-color:#bec9b5}.results b{color:#496b50}.results small{color:#5d6b5c}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:#d4b775}
+@media(min-width:1100px){.sheet{min-height:460px}}
+@media(max-width:800px){header{height:67px}.heading h1{font-size:25px}main{padding:22px 16px}.layout{grid-template-columns:1fr;gap:18px}.room.first-person{aspect-ratio:1.12}.room-art{object-fit:cover;object-position:50% 50%}.desk-foreground{background-size:cover;background-position:center;clip-path:inset(75.6% 0 0 0)}.patient-art{height:79%;bottom:12%;width:80%}.patient-tag{top:12px;right:10px;min-width:105px;padding:7px 10px}.patient-tag strong{font-size:14px}.patient-tag span{font-size:10px}.room-label{left:10px;top:12px;padding:6px 8px;font-size:10px}.conversation{padding:18px}.dialogue{height:156px}.questions button{font-size:12px}.perspective-label{font-size:9px;bottom:10px}footer{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.patient-art{animation:none}}
+/* Arrival fade; idle motion is a sequence of distinct sprite frames. */
+.patient-art{transform-origin:50% 90%;animation:patient-arrive .5s ease-out both}
+@keyframes patient-arrive{from{opacity:0}to{opacity:1}}
+
+.reply-arrive{animation:reply-arrive .22s ease-out both}
+@keyframes reply-arrive{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.motion-toggle{position:absolute;z-index:4;bottom:12px;right:12px;border:1px solid #a6b49b;border-radius:3px;background:#193b35ed;color:#f4ecd7;padding:8px 10px;font-size:10px;min-height:34px}
+.motion-toggle:hover:not(:disabled){background:#36584b}.motion-toggle:disabled{opacity:.85;cursor:default}
+.first-person.motion-paused .patient-art{animation-play-state:paused}.motion-off .reply-arrive{animation:none}
+@media(max-width:800px){.motion-toggle{bottom:9px;right:8px;font-size:9px;padding:7px}.perspective-label{left:9px;transform:none;max-width:56%;white-space:normal;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.patient-art,.reply-arrive{animation:none!important}}
+
+
+/* Face plates: only eyes/lips overlay the unchanged approved portrait. */
+.patient-art{width:auto;max-width:60%;aspect-ratio:1122/1402;--eye-x:49%;--eye-y:17.3%;--mouth-x:49.8%;--mouth-y:25%;--blink-duration:6.4s}
+.patient-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;pointer-events:none}
+.face-eyes{mask-image:radial-gradient(ellipse 10.5% 2.5% at var(--eye-x) var(--eye-y),#000 80%,transparent 100%);clip-path:ellipse(10.5% 2.5% at var(--eye-x) var(--eye-y));opacity:0;animation:patient-blink var(--blink-duration) steps(1,end) infinite}
+.face-mouth{mask-image:radial-gradient(ellipse 6% 2.5% at var(--mouth-x) var(--mouth-y),#000 80%,transparent 100%);clip-path:ellipse(6% 2.5% at var(--mouth-x) var(--mouth-y));opacity:0}
+.is-speaking>.face-mouth{opacity:1}
+[data-portrait=roberto]{--eye-x:49.4%;--eye-y:14.6%;--mouth-x:49.6%;--mouth-y:22.5%;--blink-duration:5.7s}
+[data-portrait=lucia]{--eye-x:49%;--eye-y:18%;--mouth-x:48.8%;--mouth-y:26.2%;--blink-duration:7.1s}
+[data-portrait=andre]{--eye-x:49.4%;--eye-y:15.3%;--mouth-x:49%;--mouth-y:22.5%;--blink-duration:6.9s}
+[data-portrait=helena]{--eye-x:49.7%;--eye-y:15.3%;--mouth-x:49%;--mouth-y:23.3%;--blink-duration:7.4s}
+@keyframes patient-blink{0%,95%,100%{opacity:0}96%,98%{opacity:1}}
+.motion-off .face-eyes,.motion-off .face-mouth{animation:none!important;opacity:0!important}
+.voice-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.voice-controls button{border:1px solid #809b87;background:#2d4b44;color:#f2ead7;border-radius:3px;padding:9px 12px;font-size:12px;min-height:38px}
+.voice-controls button:hover:not(:disabled){background:#406454}.voice-controls button:disabled{opacity:.55;cursor:default}
+.voice-status{font-size:11px;color:#c3d1bd;flex:1;min-width:145px}
+@media(max-width:800px){.patient-art{width:auto;max-width:80%}.voice-status{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.face-eyes,.face-mouth{animation:none!important;opacity:0!important}}
+
+/* Room sprites share the original room coordinates. */.room.first-person>.ambient-room{inset:0;width:100%;height:100%;left:0;bottom:0;transform:none}
+
+.actor-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}.sprite-ready>.patient-base,.sprite-ready>.face-eyes,.sprite-ready>.face-mouth{visibility:hidden}
+

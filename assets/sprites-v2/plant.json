@@ -1,0 +1,14 @@
+{
+  "src": "assets/sprites-v2/plant.webp",
+  "columns": 10,
+  "frameWidth": 240,
+  "frameHeight": 180,
+  "frameCount": 150,
+  "fps": 25,
+  "dest": {
+    "x": 1095,
+    "y": 312,
+    "width": 240,
+    "height": 180
+  }
+}
