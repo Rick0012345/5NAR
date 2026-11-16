@@ -7,6 +7,8 @@ import numpy as np
 import cv2
 from PIL import Image, ImageDraw
 
+from sprite_lighting import normalize_foreground_lighting
+
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 25
@@ -95,6 +97,7 @@ def pack(name, ffmpeg, ffprobe, publish):
     frames = [key(Image.fromarray(sample)) for sample in samples]
     if len(frames) != FPS * LOOP_SECONDS:
         raise ValueError(f'esperados {FPS * LOOP_SECONDS} quadros a {FPS} FPS; recebidos {len(frames)}')
+    frames, lighting = normalize_foreground_lighting(frames)
 
     original = Image.open(ROOT / 'assets' / 'pixel-v2' / f'{name}.png').convert('RGBA')
     original = original.resize((FRAME_WIDTH, FRAME_HEIGHT), Image.Resampling.BOX)
@@ -139,6 +142,7 @@ def pack(name, ffmpeg, ffprobe, publish):
         'frameDifferenceMean': round(float(gaps.mean()), 2),
         'loopDifference': round(float(loop_gap), 2),
         'masterDifferenceMean': round(float(original_gap.mean()), 2), 'bytes': total_bytes,
+        'lighting': lighting,
     }
     (review_dir / 'qa.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     if publish:
