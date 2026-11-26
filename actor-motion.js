@@ -2,6 +2,7 @@ import {SpriteClock} from './sprite-clock.js';
 import {frameRect} from './sprite-sheet.js';
 import {SpritePages} from './sprite-pages.js';
 import {createFacePatch} from './face-blend.js';
+import {getPreloadedBlob} from './asset-loader.js';
 let active=null;
 let manifestPromise;
 const manifest=()=>manifestPromise??=fetch('assets/sprites-v2/manifest.json').then(r=>{if(!r.ok)throw new Error('sprites');return r.json();}).catch(error=>{manifestPromise=null;throw error;});
@@ -19,7 +20,7 @@ export function wireActorMotion(actor){
  manifest().then(data=>{
   const clip=data.patients?.[actor.dataset.portrait];
   if(!clip)return null;
-  return Promise.all([Promise.all(clip.pages.map(async page=>{const response=await fetch(page.src,{signal:controller.signal});if(!response.ok)throw new Error('sprite page');return response.blob();})),load(`assets/faces-v1/${actor.dataset.portrait}.png`)]).then(images=>({clip,images}));
+  return Promise.all([Promise.all(clip.pages.map(async page=>{const cached=getPreloadedBlob(page.src);if(cached)return cached;const response=await fetch(page.src,{signal:controller.signal});if(!response.ok)throw new Error('sprite page');return response.blob();})),load(`assets/faces-v1/${actor.dataset.portrait}.png`)]).then(images=>({clip,images}));
  }).then(async result=>{
   if(!result)return;
   const {clip,images:[sources,face]}=result;

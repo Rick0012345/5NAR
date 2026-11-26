@@ -1,9 +1,10 @@
 import {SpriteClock} from './sprite-clock.js';
 import {frameRect} from './sprite-sheet.js';
 import {loadClockSprites} from './clock-sprites.js';
+import {getPreloadedBlob} from './asset-loader.js';
 let active=null;
 let shiftElapsed=0;
-const load=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>image.decode().then(()=>resolve(image),reject);image.onerror=reject;image.src=src;});
+const load=src=>new Promise((resolve,reject)=>{const image=new Image();const blob=getPreloadedBlob(src);const local=blob?URL.createObjectURL(blob):null;const release=()=>{if(local)URL.revokeObjectURL(local);};image.onload=()=>image.decode().then(()=>{release();resolve(image);},error=>{release();reject(error);});image.onerror=error=>{release();reject(error);};image.src=local||src;});
 
 export function wireAmbientSprites(room){
  if(active?.room===room)return;

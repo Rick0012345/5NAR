@@ -1,0 +1,98 @@
+#app > .startup {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: min(100%, 91rem);
+  height: 100%;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(90deg, #142c2bee 0%, #142c2bd9 34%, #142c2b66 64%, #13282610 100%),
+    url('assets/pixel-v2/room.png') center 53% / cover no-repeat, #192f2e;
+  color: #f4ebd6;
+}
+
+.startup-panel {
+  width: min(100%, 43rem);
+  padding: clamp(1rem, 4.5vw, 5rem);
+}
+
+.startup-eyebrow {
+  color: #e5c98e;
+  font-size: .71rem;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.startup h1 {
+  margin: .07em 0 .13em;
+  font: 700 clamp(3.6rem, 8vw, 6.5rem)/1 Georgia, serif;
+  letter-spacing: -.055em;
+  text-shadow: 2px 3px #101f20;
+}
+
+.startup-intro {
+  max-width: 32rem;
+  color: #f2ead6;
+  font-size: clamp(.94rem, 1.6vw, 1.12rem);
+  line-height: 1.5;
+}
+
+.startup-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+  margin: clamp(.85rem, 3.2vh, 1.65rem) 0;
+}
+
+.startup-guide > div {
+  padding: .48rem .1rem .35rem;
+  border-top: 1px solid #c3a665;
+}
+
+.startup-guide dt { color: #ebd09a; font-weight: 650; font-size: .82rem; }
+.startup-guide dd { margin: .18rem 0 0; color: #e0e5d5; font-size: .79rem; line-height: 1.35; }
+
+.startup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .85rem;
+}
+
+#startup-start {
+  min-height: 46px;
+  padding: .65rem 1.1rem;
+  border: 1px solid #e4c88d;
+  border-radius: 3px;
+  background: #ead097;
+  color: #1b332e;
+  font-weight: 750;
+  box-shadow: 3px 4px #0d1d19aa;
+}
+
+#startup-start:hover:not(:disabled) { background: #f7dfa9; }
+#startup-start:disabled { background: #ab9f76; }
+
+.startup-files { flex: 1 1 8rem; max-width: 16rem; }
+.startup-files progress { display: block; width: 100%; height: .68rem; accent-color: #e4c38a; }
+.startup-count { margin-top: .2rem; color: #f2ead6; font-size: .74rem; }
+.startup-status { color: #f3dfb2; font-size: .84rem; }
+.startup-status:not(:empty) { margin-top: .45rem; }
+.startup-disclaimer { margin-top: .9rem; color: #d3dacc; font-size: .73rem; }
+
+@media (max-width: 550px) {
+  #app > .startup {
+    background-image: linear-gradient(0deg, #132c2cef 5%, #132c2cd8 52%, #132c2b33 100%), url('assets/pixel-v2/room.png');
+    background-position: 50% 44%;
+  }
+  .startup-panel { padding: 1.15rem; }
+}
+
+@media (max-height: 500px) {
+  .startup-panel { padding-block: .8rem; }
+  .startup h1 { font-size: clamp(2.45rem, 10dvh, 4.8rem); }
+  .startup-guide { margin-block: .55rem; }
+  .startup-disclaimer { margin-top: .5rem; }
+}

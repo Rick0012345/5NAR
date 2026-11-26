@@ -10,6 +10,7 @@ function syncFullscreen() {
 
 document.addEventListener('fullscreenchange', syncFullscreen);
 document.addEventListener('keydown', event => {
+  if (document.querySelector('dialog[open]')) return;
   if (event.key === 'Escape' && document.fullscreenElement && !event.defaultPrevented) toggleFullscreen();
 });
 button.addEventListener('click', toggleFullscreen);

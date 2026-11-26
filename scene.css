@@ -27,7 +27,7 @@ main{max-width:1512px;padding:27px 32px 30px}.heading{margin-bottom:22px}.headin
 .mentor{background:#263e3c;border:1px solid #4e665b;border-radius:3px;color:#c5d2bf;margin-top:20px}.mentor>span{color:#ccb987}.feedback{background:#e8e4d4;border-color:#97aa90;border-left-color:#809b73;border-radius:3px;color:#304b40}.feedback .eyebrow{color:#4d6b53!important}.primary{background:#385f53;border-radius:3px;color:#fff7e4}.primary:hover{background:#28483e}footer{max-width:1512px;color:#aabdb0;padding-left:32px;padding-right:32px}.summary h1{color:#f1e7d4}.summary>.eyebrow{color:#b5c7b6!important}.summary>.muted{color:#bbc9bc}.score strong{color:#d4c39a}.score strong span,.score p{color:#adbcaa}.results article{background:#e9e5d6;color:#2f483e;border-color:#bec9b5}.results b{color:#496b50}.results small{color:#5d6b5c}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:#d4b775}
 @media(min-width:1100px){.sheet{min-height:460px}}
-@media(max-width:800px){header{height:67px}.heading h1{font-size:25px}main{padding:22px 16px}.layout{grid-template-columns:1fr;gap:18px}.room.first-person{aspect-ratio:1.12}.room-art{object-fit:cover;object-position:50% 50%}.desk-foreground{background-size:cover;background-position:center;clip-path:inset(75.6% 0 0 0)}.patient-art{height:79%;bottom:12%;width:80%}.patient-tag{top:12px;right:10px;min-width:105px;padding:7px 10px}.patient-tag strong{font-size:14px}.patient-tag span{font-size:10px}.room-label{left:10px;top:12px;padding:6px 8px;font-size:10px}.conversation{padding:18px}.dialogue{height:156px}.questions button{font-size:12px}.perspective-label{font-size:9px;bottom:10px}footer{padding-left:16px;padding-right:16px}}
+@media(max-width:800px){header{height:67px}.heading h1{font-size:25px}main{padding:22px 16px}.layout{grid-template-columns:1fr;gap:18px}.room.first-person{aspect-ratio:3/2}.room-art{object-fit:fill;object-position:50% 50%}.desk-foreground{background-size:100% 100%;background-position:center;clip-path:inset(75.6% 0 0 0)}.patient-art{height:79%;bottom:12%;width:80%}.patient-tag{top:12px;right:10px;min-width:105px;padding:7px 10px}.patient-tag strong{font-size:14px}.patient-tag span{font-size:10px}.room-label{left:10px;top:12px;padding:6px 8px;font-size:10px}.conversation{padding:18px}.dialogue{height:156px}.questions button{font-size:12px}.perspective-label{font-size:9px;bottom:10px}footer{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){.patient-art{animation:none}}
 /* Arrival fade; idle motion is a sequence of distinct sprite frames. */
 .patient-art{transform-origin:50% 90%;animation:patient-arrive .5s ease-out both}
@@ -64,4 +64,54 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:#d4b
 /* Room sprites share the original room coordinates. */.room.first-person>.ambient-room{inset:0;width:100%;height:100%;left:0;bottom:0;transform:none}
 
 .actor-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}.sprite-ready>.patient-base,.sprite-ready>.face-eyes,.sprite-ready>.face-mouth{visibility:hidden}
+
+/* Fixed room coordinates: the instruments are real buttons over the desk art. */
+.monitor-display{position:absolute;z-index:3;left:91.4%;top:53.7%;width:8.6%;height:17%;clip-path:polygon(14% 0,100% 2%,100% 100%,0 91%);image-rendering:pixelated;pointer-events:none}
+.monitor-caption{position:absolute;z-index:3;right:1%;top:71%;padding:2px 4px;background:#162d2eef;color:#f9f0da;font-size:clamp(8px,1vw,11px);line-height:1.1;pointer-events:none}
+.pressure-device{position:absolute;z-index:3;left:65%;top:80%;width:20%;height:auto;image-rendering:pixelated;pointer-events:none}
+.tool-case{position:absolute;z-index:3;left:41%;top:80%;width:18%;height:auto;image-rendering:pixelated;pointer-events:none}
+.desk-object{position:absolute;z-index:4;margin:0;padding:0;border:2px solid transparent;border-radius:5px;background:transparent;color:#f9f0da;cursor:pointer}
+.desk-object>span{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;background:#162d2eef;border:1px solid #b7a16e;padding:5px 8px;font-size:11px;line-height:1.3;box-shadow:2px 2px #15201d80}
+.desk-object b{margin-left:6px;font-weight:400;color:#e9c982}
+.desk-object:hover:not(:disabled),.desk-object:focus-visible{border-color:#efd28c;background:#f7cb6c0d;outline:2px solid #182d30;outline-offset:1px}
+.desk-object:disabled{cursor:default}
+.desk-object:disabled>span{opacity:.65}
+.object-clipboard{left:1%;top:76%;width:22%;height:23%}
+.object-heart{left:18%;top:78%;width:16%;height:19%}
+.object-pressure{left:64%;top:79%;width:22%;height:19%}
+.object-tools{left:41%;top:80%;width:18%;height:18%}
+.object-talk{left:36%;top:10%;width:28%;height:60%}
+.object-talk>span{bottom:1%}
+.first-person .motion-toggle{bottom:auto;top:65px;right:15px;z-index:5}
+.scene-tools{position:absolute;z-index:7;right:14%;bottom:22%;width:min(38%,24rem);max-height:72%;overflow:auto;overscroll-behavior:contain;padding:10px;background:#192d29f7;color:#f4ead6;border:1px solid #bba571;border-radius:3px;box-shadow:3px 4px #14231f91}
+.scene-tools[hidden]{display:none}
+.scene-tools-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.scene-tools-heading h2{font-size:clamp(11px,1.35vw,16px);margin:0}
+.scene-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.scene-tools button{padding:6px 8px;min-height:37px;color:#f4ead6;background:#263f3d;border:1px solid #809385;border-radius:3px;font-size:clamp(11px,1.3vw,14px);line-height:1.25;overflow-wrap:anywhere}
+.scene-tools button:hover:not(:disabled){background:#486456}
+.scene-tools button:focus-visible{outline:2px solid #efd28c;outline-offset:1px}
+.scene-tools button:disabled{opacity:.5;cursor:default}
+.scene-tools button[aria-disabled=true],.desk-object[aria-disabled=true]{cursor:default}
+.scene-tools button[data-done=true]{border-color:#a3bca2;background:#364f41;color:#d6e2cc}
+.scene-tools button[data-done=true]::after{content:' ✓';color:#d1dca8}
+.scene-tools button[data-busy=true]{border-color:#efd28c;background:#4c4d38}
+.desk-object[data-done=true]>span{border-color:#a3bca2;color:#d6e2cc}
+.desk-object[data-done=true]>span b{font-size:0}
+.desk-object[data-done=true]>span b::after{content:'✓';font-size:11px}
+.desk-object[data-busy=true]>span{background:#544a30;border-color:#efd28c}
+.room[data-clipboard-phase] .desk-object,
+.room[data-clipboard-phase] .scene-tools{visibility:hidden}
+.first-person[data-measuring=heart] .object-heart,.first-person[data-measuring=pressure] .object-pressure{border-color:#f3cf82;background:#f7cb6c12}
+@media(max-width:600px){
+ .room.first-person{aspect-ratio:3/2}
+ .room.first-person .room-art{object-fit:fill}
+ .desk-object>span{font-size:9px;padding:3px 4px}.desk-object b{display:none}
+ .object-clipboard>span{bottom:0;left:0;transform:none}
+ .object-heart>span{bottom:34%;left:50%;transform:translateX(-50%)}
+ .first-person .motion-toggle{top:53px;right:8px;font-size:10px;padding:5px}
+ .scene-tools{right:6%;width:49%;padding:6px}
+ .scene-tools-heading{margin-bottom:5px}
+ .scene-tools button{min-height:34px;padding:4px 5px}
+}
 
